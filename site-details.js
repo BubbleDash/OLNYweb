@@ -1,51 +1,5 @@
 (() => {
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const cornerMark = document.querySelector('.corner-mark');
-  cornerMark.hidden = false;
-  cornerMark.addEventListener('click', () => {
-    const small = cornerMark.classList.toggle('is-small');
-    cornerMark.setAttribute('aria-pressed', String(small));
-  });
-
-  const mouseChibi = document.querySelector('.mouse-chibi');
-  window.addEventListener('pointermove', event => {
-    if (event.pointerType !== 'mouse') return;
-    mouseChibi.style.visibility = 'visible';
-    mouseChibi.style.transform = `translate(${event.clientX + 6}px, ${event.clientY + 8}px)`;
-  }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => {
-    mouseChibi.style.visibility = 'hidden';
-  });
-
-  const decoFlip = document.querySelector('#deco-flip');
-  const stage = decoFlip.querySelector('.deco-flip-stage');
-  const inner = stage.querySelector('.deco-flip-inner');
-  const image = inner.querySelector('img');
-  const faces = ['deco-tea.png', 'deco-snack.png', 'deco-pour.png']
-    .map(filename => new URL(filename, image.src).href);
-  let face = 0;
-  decoFlip.hidden = false;
-  decoFlip.querySelector('.deco-flip-close').addEventListener('click', () => {
-    decoFlip.hidden = true;
-  });
-  stage.addEventListener('click', async () => {
-    if (stage.getAttribute('aria-busy') === 'true') return;
-    stage.setAttribute('aria-busy', 'true');
-    const animate = !reducedMotion.matches && typeof inner.animate === 'function';
-    if (animate) {
-      await inner.animate({ transform: ['rotateY(0deg)', 'rotateY(90deg)'] },
-        { duration: 280, easing: 'ease', fill: 'forwards' }).finished;
-    }
-    face = (face + 1) % faces.length;
-    image.src = faces[face];
-    if (animate) {
-      await inner.animate({ transform: ['rotateY(-90deg)', 'rotateY(0deg)'] },
-        { duration: 280, easing: 'ease', fill: 'forwards' }).finished;
-      inner.getAnimations().forEach(animation => animation.cancel());
-    }
-    stage.removeAttribute('aria-busy');
-  });
-
   const pageArt = document.querySelector('.page-art');
   function startDataSnow(ms) {
     const canvas = document.createElement('canvas');
@@ -117,11 +71,9 @@
     }
 
     pageArt.classList.add('is-flash');
-    document.body.classList.add('is-bg-easter');
     startDataSnow(1500);
     setTimeout(() => {
       pageArt.classList.remove('is-flash');
-      document.body.classList.remove('is-bg-easter');
       delayIndex = (delayIndex + 1) % easterEggDelays.length;
       setTimeout(playBackgroundEasterEgg, easterEggDelays[delayIndex]);
     }, 4500);
