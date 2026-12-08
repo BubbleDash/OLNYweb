@@ -1,0 +1,78 @@
+:root {
+  color-scheme: light;
+  --paper: #f8f4ec;
+  --ink: #252b22;
+  --muted: #52614d;
+  --accent: #8c4138;
+  --line: #d4cbbb;
+  --display: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+  font: 16px/1.55 system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; background: var(--paper); color: var(--ink); }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+button { font: inherit; cursor: pointer; }
+.site-header, main, footer { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.site-header, footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 24px;
+  font-size: .875rem;
+  color: var(--muted);
+}
+.site-header { border-bottom: 1px solid var(--line); }
+.brand { display: inline-flex; align-items: center; gap: .75rem; font-weight: 700; letter-spacing: .16em; }
+.moon { width: 19px; height: 19px; border-radius: 50%; box-shadow: inset 6px -3px var(--accent); }
+main { padding-block: clamp(46px, 8vw, 110px) 84px; }
+h1, h2, p, figure { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 700; line-height: 1.18; overflow-wrap: anywhere; }
+h1 { font-size: clamp(2.4rem, 6vw, 5.4rem); }
+.landing h1 { margin-bottom: clamp(28px, 5vw, 58px); letter-spacing: .09em; }
+.event-card { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: 385px; background: #ede5d7; border: 1px solid var(--line); }
+.event-card img { display: block; width: 100%; height: 100%; max-height: 480px; object-fit: cover; object-position: 50% 37%; }
+.card-copy { padding: clamp(22px, 5vw, 72px); align-self: center; }
+.card-copy time { color: var(--accent); font-size: .9rem; font-weight: 650; letter-spacing: .11em; }
+.card-copy time span { margin: 0 .28em; }
+.card-copy h2 { font-size: clamp(1.65rem, 3.7vw, 3.35rem); margin: 1rem 0 2.25rem; }
+.open-event { color: var(--muted); display: inline-flex; align-items: center; gap: 1rem; padding-bottom: .3rem; border-bottom: 1px solid var(--muted); }
+.event-card:hover .open-event, header a:hover, footer a:hover, nav a:hover { color: var(--accent); }
+.event-title h1 { margin: 1.15rem 0 2rem; font-size: clamp(2.1rem, 6vw, 4.7rem); }
+.back { color: var(--muted); }
+.event-tools, nav { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.event-tools { justify-content: space-between; padding-bottom: 1.35rem; border-bottom: 1px solid var(--line); }
+nav a, .music {
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: transparent;
+  padding: .45rem .95rem;
+  font-size: .875rem;
+  color: var(--ink);
+}
+.music { color: var(--accent); border-color: var(--accent); }
+#music-status:empty { display: none; }
+#music-status { width: 100%; color: var(--muted); font-size: .875rem; }
+.album { margin-top: clamp(42px, 7vw, 86px); scroll-margin-top: 24px; }
+.album h2 { font-size: clamp(1.65rem, 4vw, 2.5rem); margin-bottom: 1.35rem; }
+.photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
+#booklet .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#wall .photos { grid-template-columns: minmax(0, 1fr); }
+.photo { display: block; background: #e9e2d5; }
+.photo img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+#booklet .photo img { aspect-ratio: 2 / 3; object-fit: contain; }
+#wall .photo img { aspect-ratio: 3 / 2; object-fit: contain; }
+figcaption { font-size: .875rem; color: var(--muted); padding-block: .45rem; }
+footer { border-top: 1px solid var(--line); }
+dialog { width: min(96vw, 1000px); max-width: none; background: #20231e; color: white; border: 0; padding: 1rem; }
+dialog::backdrop { background: rgb(17 18 15 / 83%); }
+dialog img { width: 100%; height: min(70vh, 730px); display: block; object-fit: contain; }
+.viewer-actions { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-block: .25rem; }
+.viewer-actions button { background: transparent; color: white; border: 1px solid #85897e; padding: .4rem .75rem; }
+@media (max-width: 640px) {
+  .site-header, main, footer { width: calc(100% - 32px); }
+  .event-card { grid-template-columns: 1fr; }
+  .event-card img { height: clamp(240px, 82vw, 380px); }
+  .photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
