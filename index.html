@@ -7,8 +7,23 @@
   <title>往期活动 · 镜花水月</title>
   <link rel="stylesheet" href="./archive.css">
 
+  <script defer src="./site-details.js"></script>
 </head>
 <body>
+  <div class="page-art" aria-hidden="true">
+    <img class="page-art-main" src="./assets/bg-main.png" alt="" fetchpriority="high">
+    <img class="page-art-alt" src="./assets/bg-gray.png" alt="">
+  </div>
+  <img class="mouse-chibi" src="./assets/cursor-angela.png" alt="" aria-hidden="true">
+  <aside class="deco-flip" id="deco-flip" aria-label="茶话会小互动" hidden>
+    <button class="deco-flip-close" type="button" aria-label="关闭装饰图">×</button>
+    <button class="deco-flip-stage" type="button" aria-label="点击切换装饰图">
+      <span class="deco-flip-inner"><img src="./assets/deco-tea.png" alt=""></span>
+    </button>
+  </aside>
+  <button class="corner-mark" type="button" aria-label="镜花水月水印，点击切换大小" aria-pressed="false" hidden>
+    <img src="./assets/logo-jinghuashuiyue.png" alt="">
+  </button>
   <header class="site-header">
     <a href="./index.html" class="brand"><span class="moon" aria-hidden="true"></span> 镜花水月</a>
     <a href="./index.html">往期活动</a>
@@ -26,6 +41,12 @@
     </a>
   </main>
 
-  <footer><span>镜花水月</span><a href="#top">返回顶部 ↑</a></footer>
+  <footer>
+    <div class="footer-nav"><span>镜花水月</span><a href="#top">返回顶部 ↑</a></div>
+    <section class="partner-thanks" aria-label="合作致谢">
+      <img src="./assets/logo-bili-white.png" alt="bilibilionly">
+      <p>感谢 bilibilionly 对本次茶话会的赞助与合作支持。</p>
+    </section>
+  </footer>
 </body>
 </html>
