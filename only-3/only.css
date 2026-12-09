@@ -201,3 +201,13 @@ footer { border-top: 1px solid #6b4147; color: #f3d1c3; }
   color: #ffdfca;
   cursor: default;
 }
+
+.event-qq { margin-top: .55rem; color: var(--gold); font-size: .875rem; }
+.event-qq strong { margin-inline-start: .25rem; color: var(--cream); font-variant-numeric: tabular-nums; }
+.recruitment-group-note {
+  margin: -12px 0 24px;
+  padding-left: .75rem;
+  border-left: 2px solid #b78b7a;
+  color: var(--muted);
+  font-size: .875rem;
+}
