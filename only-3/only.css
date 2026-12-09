@@ -122,7 +122,18 @@ h2 { font-size: clamp(2rem, 4.5vw, 3.6rem); letter-spacing: .045em; }
 .posters a:hover, .preview-art:hover { outline: 2px solid #bc7a63; outline-offset: 3px; }
 .posters img { width: 100%; }
 #image-edition:not([hidden]) { margin-top: 1.5rem; }
-.preview { display: grid; grid-template-columns: 1fr minmax(0, 390px); align-items: center; gap: clamp(28px, 6vw, 90px); padding-block: clamp(42px, 7vw, 92px); }
+.preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 390px);
+  grid-template-areas: "copy poster" "wide poster";
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  gap: 24px clamp(28px, 6vw, 90px);
+  padding-block: clamp(42px, 7vw, 92px);
+}
+.preview-copy { grid-area: copy; }
+.preview-poster { grid-area: poster; }
+.preview-wide { grid-area: wide; }
 .preview h2 { margin-block: .45em .4em; }
 .preview p:not(.overline) { color: #f1d3bf; }
 .outline-action { color: var(--cream); border: 1px solid #b37a72; }
@@ -132,6 +143,8 @@ h2 { font-size: clamp(2rem, 4.5vw, 3.6rem); letter-spacing: .045em; }
 footer { border-top: 1px solid #6b4147; color: #f3d1c3; }
 .footer-inner { min-height: 105px; padding-block: 15px; font-size: .875rem; }
 .footer-inner div { display: flex; align-items: center; gap: 1em; }
+.footer-banner { display: block; max-width: 990px; margin-bottom: clamp(18px, 4vw, 36px); }
+.footer-banner img { width: 100%; }
 
 #cursor-orbit {
   position: fixed;
@@ -178,7 +191,11 @@ footer { border-top: 1px solid #6b4147; color: #f3d1c3; }
   .switcher a { flex: 1; padding: .65rem .45rem; text-align: center; }
   .recruit-nav { position: static; display: flex; flex-wrap: wrap; gap: 6px; border-left: 0; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
   .recruit-nav a { display: flex; align-items: center; min-height: 38px; padding: .25rem .55rem; border: 1px solid var(--line); font-size: .875rem; }
-  .preview { gap: 22px; }
+  .preview {
+    grid-template-areas: "copy" "poster" "wide";
+    grid-template-rows: auto;
+    gap: 22px;
+  }
 }
 @media (max-width: 360px) {
   .bar-inner nav { column-gap: 7px; }

@@ -10,7 +10,7 @@
     // Keep the original tea party announcement bookmark routed to its archive.
     if (location.hash === '#partner') location.replace('./past-events/' + location.search);
   </script>
-  <link rel="stylesheet" href="only-3/only.css?v=portrait-hero">
+  <link rel="stylesheet" href="only-3/only.css?v=event-banners">
   <script src="only-3/only.js?v=event-countdown" defer></script>
 </head>
 <body>
@@ -222,14 +222,17 @@
       </div>
     </section>
     <section class="preview shell" id="preview" aria-labelledby="preview-title">
-      <div>
+      <div class="preview-copy">
         <p class="overline">定档初宣</p>
         <h2 id="preview-title">预宣海报</h2>
         <p>裂痕调查 · 西西弗大百货</p>
         <a class="outline-action" href="only-3/media/preview.webp" target="_blank" rel="noopener">查看海报原图 <span aria-hidden="true">↗</span></a>
       </div>
-      <a class="preview-art" href="only-3/media/preview.webp" target="_blank" rel="noopener">
+      <a class="preview-art preview-poster" href="only-3/media/preview.webp" target="_blank" rel="noopener">
         <img src="only-3/media/preview.webp" width="1448" height="2048" alt="裂痕调查定档海报。2027 年 4 月 3 日周六，广州健康方舟 6F 博览馆。" loading="lazy">
+      </a>
+      <a class="preview-art preview-wide" href="only-3/media/hero.webp" target="_blank" rel="noopener">
+        <img src="only-3/media/hero.webp" width="1000" height="500" alt="广州月亮计划 ONLY 红色横版宣图，点击打开原图" loading="lazy">
       </a>
     </section>
   </main>
@@ -238,6 +241,9 @@
       <div><span>主办</span><img src="only-3/media/organizer.webp" width="137" height="48" alt="镜花水月主办组"></div>
       <a href="#top">回到顶部 ↑</a>
     </div>
+    <a class="shell footer-banner" href="only-3/media/footer-banner.webp" target="_blank" rel="noopener">
+      <img src="only-3/media/footer-banner.webp" width="990" height="200" alt="广州月亮计划 ONLY 红色长条横幅，点击打开原图" loading="lazy">
+    </a>
   </footer>
   <img id="cursor-orbit" src="only-3/media/cursor-ring.webp" width="32" height="32" alt="" aria-hidden="true" hidden>
 </body>
