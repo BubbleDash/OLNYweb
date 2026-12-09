@@ -143,7 +143,7 @@ h2 { font-size: clamp(2rem, 4.5vw, 3.6rem); letter-spacing: .045em; }
 footer { border-top: 1px solid #6b4147; color: #f3d1c3; }
 .footer-inner { min-height: 105px; padding-block: 15px; font-size: .875rem; }
 .footer-inner div { display: flex; align-items: center; gap: 1em; }
-.footer-banner { display: block; max-width: 990px; margin-bottom: clamp(18px, 4vw, 36px); }
+.footer-banner { display: block; }
 .footer-banner img { width: 100%; }
 
 #cursor-orbit {
