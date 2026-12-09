@@ -272,3 +272,13 @@ footer { border-top: 1px solid #6b4147; color: #f3d1c3; }
   color: var(--muted);
   font-size: .875rem;
 }
+
+.rights-notice {
+  padding: 0 0 1.5rem;
+  margin-inline: auto;
+  color: #edc1a8;
+  font-size: .78rem;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+.rights-notice strong { display: block; margin-bottom: .2rem; color: var(--cream); }

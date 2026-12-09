@@ -155,3 +155,13 @@ body { isolation: isolate; }
   .page-art, .page-art img, .page-art::after { transition: none; }
 }
 @media print { .page-art, .mouse-chibi { display: none; } }
+
+.archive-footer { display: block; }
+.archive-footer .footer-nav { display: flex; justify-content: space-between; gap: 1rem; }
+.rights-notice { margin: 1rem 0 0; color: var(--muted); font-size: .78rem; line-height: 1.75; overflow-wrap: anywhere; }
+.rights-notice strong { display: block; margin-bottom: .2rem; color: var(--ink); }
+.event-footer .rights-notice {
+  width: min(1120px, calc(100% - 64px));
+  margin: 0 auto 1.5rem;
+}
+@media (max-width: 640px) { .event-footer .rights-notice { width: calc(100% - 32px); } }
