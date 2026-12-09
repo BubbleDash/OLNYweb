@@ -51,3 +51,33 @@ window.addEventListener('pointermove', (event) => {
 document.documentElement.addEventListener('pointerleave', hideOrbit);
 window.addEventListener('blur', hideOrbit);
 window.addEventListener('scroll', hideOrbit, { passive: true });
+
+const countdown = document.getElementById('event-countdown');
+const eventDate = document.querySelector('.when time').dateTime;
+const eventDay = Date.parse(`${eventDate}T00:00:00+08:00`);
+const units = countdown.querySelector('.countdown-units');
+const numbers = [...units.querySelectorAll('[data-unit]')];
+
+function updateCountdown() {
+  const remaining = Math.ceil((eventDay - Date.now()) / 1000);
+  if (remaining <= 0) {
+    clearInterval(countdownTimer);
+    units.hidden = true;
+    countdown.querySelector('.countdown-ended').hidden = false;
+    return;
+  }
+
+  const values = [
+    Math.floor(remaining / 86400),
+    Math.floor(remaining / 3600) % 24,
+    Math.floor(remaining / 60) % 60,
+    remaining % 60,
+  ];
+  numbers.forEach((element, index) => {
+    element.textContent = String(values[index]).padStart(2, '0');
+  });
+}
+
+const countdownTimer = setInterval(updateCountdown, 1000);
+updateCountdown();
+countdown.hidden = false;

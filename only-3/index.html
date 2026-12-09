@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#21090e">
   <meta name="description" content="广州月亮计划 ONLY · 镜花水月 3.0，2027 年 4 月 3 日在广州健康方舟 6F 博览馆举行。查看招募文字版与原图。">
   <title>广州月亮计划 ONLY · 镜花水月 3.0</title>
-  <link rel="stylesheet" href="only.css?v=registration">
-  <script src="only.js" defer></script>
+  <link rel="stylesheet" href="only.css?v=event-countdown">
+  <script src="only.js?v=event-countdown" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -30,6 +30,16 @@
           <p class="when"><time datetime="2027-04-03">2027.04.03</time> <span>周六</span></p>
           <p class="venue">广州 · 健康方舟 6F 博览馆</p>
           <p class="edition">月亮计划同人展 · 暂定一天</p>
+          <div class="countdown" id="event-countdown" aria-label="距活动日倒计时" hidden>
+            <p>距活动日 <span>北京时间</span></p>
+            <div class="countdown-units">
+              <span><b data-unit="days">00</b> 天</span>
+              <span><b data-unit="hours">00</b> 时</span>
+              <span><b data-unit="minutes">00</b> 分</span>
+              <span><b data-unit="seconds">00</b> 秒</span>
+            </div>
+            <p class="countdown-ended" hidden>活动日已到</p>
+          </div>
           <a class="action" href="#recruitment">查看招募 <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="key-art">
@@ -138,6 +148,11 @@
                 </ol>
                 <p>本次活动不设官方寄售。需要寄售的摊主可自行联系本次展会申摊摊主代为寄售。</p>
                 <p class="note">申摊视为同意上述条例，主办团队拥有活动最终解释权。</p>
+                <div class="apply-block cpp-pending">
+                  <p><strong>CPP 申摊入口</strong><span>活动页待 CPP 审核通过，审核后开放申摊。</span></p>
+                  <!-- 审核通过后启用 https://www.allcpp.cn/allcpp/event/event.do?event=7756 -->
+                  <button class="apply-button" type="button" disabled>待审核 · 暂未开放</button>
+                </div>
               </article>
               <p class="notice">最终招募安排以主办组后续发布的正式公告为准。</p>
             </div>
@@ -166,7 +181,13 @@
               <a class="apply-button" href="https://f.wps.cn/g/eHm5g8kH/" target="_blank" rel="noopener">填写摄影自由行报名表 <span aria-hidden="true">↗</span></a>
             </div>
           </div>
-          <a href="media/booths.webp" target="_blank" rel="noopener"><img src="media/booths.webp" width="1080" height="1440" alt="同人摊位招募，点击打开原图" loading="lazy"></a>
+          <div class="poster-application">
+            <a href="media/booths.webp" target="_blank" rel="noopener"><img src="media/booths.webp" width="1080" height="1440" alt="同人摊位招募，点击打开原图" loading="lazy"></a>
+            <div class="poster-apply cpp-pending">
+              <p>CPP 申摊入口 · 审核通过后开放</p>
+              <button class="apply-button" type="button" disabled>待审核 · 暂未开放</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
