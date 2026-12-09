@@ -73,14 +73,14 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.15; }
   position: absolute;
   width: 161%;
   max-width: none;
-  top: -8%;
+  top: -19%;
   right: 0;
 }
 .key-art::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, #21090e 1%, #21090e85 30%, transparent 61%),
+  background: linear-gradient(90deg, #21090e 0 17%, #21090e85 35%, transparent 63%),
               linear-gradient(0deg, #21090ef5 0%, #21090e25 44%, transparent 66%);
   pointer-events: none;
 }
@@ -157,10 +157,10 @@ footer { border-top: 1px solid #6b4147; color: #f3d1c3; }
   .hero h1 { margin: 7px 0 18px; }
   .hero h1 img { width: min(82%, 325px); }
   .key-art { inset: 0 0 auto; height: var(--art-height); }
-  .key-art img { width: 178%; top: -12%; }
+  .key-art img { width: 178%; top: -33%; }
   .key-art::after {
     background: linear-gradient(0deg, #21090e 0%, #21090e94 29%, transparent 76%),
-                linear-gradient(90deg, #21090e30, transparent 60%);
+                linear-gradient(90deg, #21090e 0%, #21090e38 16%, transparent 34%);
   }
   .key-art figcaption { top: 14px; bottom: auto; right: 16px; }
   .preview { grid-template-columns: 1fr minmax(0, 45%); }
