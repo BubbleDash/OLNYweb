@@ -282,3 +282,27 @@ footer { border-top: 1px solid #6b4147; color: #f3d1c3; }
   overflow-wrap: anywhere;
 }
 .rights-notice strong { display: block; margin-bottom: .2rem; color: var(--cream); }
+
+.site-update-note {
+  background: #2d1016;
+  border-bottom: 1px solid #563039;
+}
+.site-update-inner {
+  padding-block: .65rem .7rem;
+  color: #edc1a8;
+  font-size: .85rem;
+  line-height: 1.6;
+}
+.site-address {
+  display: inline-block;
+  color: var(--gold);
+  font-size: .875rem;
+  font-weight: 650;
+  letter-spacing: .025em;
+  text-underline-offset: .18em;
+}
+.site-address:hover { color: var(--cream); }
+.site-update-inner p {
+  margin-top: .16rem;
+  overflow-wrap: anywhere;
+}
