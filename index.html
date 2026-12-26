@@ -10,7 +10,7 @@
     // Keep the original tea party announcement bookmark routed to its archive.
     if (location.hash === '#partner') location.replace('./past-events/' + location.search);
   </script>
-  <link rel="stylesheet" href="only-3/only.css?v=collaboration">
+  <link rel="stylesheet" href="only-3/only.css?v=footer-credits">
   <script src="only-3/only.js?v=event-countdown" defer></script>
 </head>
 <body>
@@ -281,9 +281,18 @@
       </a>
     </section>
   </main>
-  <footer>
+  <footer id="credits">
     <div class="shell footer-inner">
-      <div><span>主办</span><img src="only-3/media/organizer.webp" width="137" height="48" alt="镜花水月主办组"></div>
+      <div class="footer-credits">
+        <div class="footer-credit footer-organizer">
+          <span class="footer-credit-label">主办</span>
+          <img src="only-3/media/organizer.webp" width="137" height="48" alt="镜花水月主办组">
+        </div>
+        <div class="footer-credit footer-acknowledgement">
+          <span class="footer-credit-label">特别鸣谢 <small>同人社团</small></span>
+          <span class="thanks-logo" role="img" aria-label="漫悦屋 MANYUE FAMILY"></span>
+        </div>
+      </div>
       <a href="#top">回到顶部 ↑</a>
     </div>
     <p class="shell rights-notice"><strong>知识产权声明</strong> 本站网页源码及主办方原创素材的知识产权归镜花水月主办组所有。第三方素材的权利归相应权利人。除法律另有规定外，未经权利人书面许可，严禁下载、复制、转载、传播或擅自使用本站源码及素材。</p>
