@@ -415,3 +415,17 @@ footer { border-top: 1px solid #6b4147; color: #f3d1c3; }
   .footer-acknowledgement { padding-inline-start: 16px; }
   .footer-inner > a { justify-self: end; }
 }
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 1.25rem;
+}
+.hero-actions .action, .hero-actions .outline-action { margin-top: 0; }
+.bar-inner nav a[aria-current="page"] {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: .5em;
+}
