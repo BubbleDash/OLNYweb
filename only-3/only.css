@@ -306,3 +306,69 @@ footer { border-top: 1px solid #6b4147; color: #f3d1c3; }
   margin-top: .16rem;
   overflow-wrap: anywhere;
 }
+
+.collaboration {
+  color: var(--cream);
+  background: #2d1016;
+  border-block: 1px solid #6b4147;
+  padding-block: clamp(42px, 6vw, 84px);
+  scroll-margin-top: 16px;
+}
+.collaboration-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 74px);
+  align-items: start;
+}
+.collaboration-copy h2 {
+  font-size: clamp(1.9rem, 3.5vw, 3.3rem);
+  letter-spacing: .025em;
+}
+.collaboration-subtitle {
+  color: var(--gold);
+  font-size: clamp(.95rem, 1.6vw, 1.12rem);
+  font-weight: 650;
+  margin: .6rem 0 1rem;
+}
+.collaboration-copy > p:not(.collaboration-subtitle) { color: #f1d3bf; }
+.collaboration-ways {
+  display: grid;
+  gap: 0;
+  margin-top: 1.3rem;
+  border-top: 1px solid #805154;
+}
+.collaboration-ways article {
+  padding-block: .95rem;
+  border-bottom: 1px solid #805154;
+}
+.collaboration-ways h3 {
+  color: var(--gold);
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  margin-bottom: .5rem;
+}
+.collaboration-ways .collaboration-benefit {
+  padding: .85rem 0;
+  color: var(--gold);
+  font-weight: 700;
+  border-bottom: 1px solid #805154;
+}
+.collaboration-contact {
+  margin-top: 1.3rem;
+  padding: clamp(14px, 2.4vw, 24px);
+  background: #5d1824;
+  border-left: 3px solid var(--gold);
+}
+.collaboration-contact > p:first-child {
+  color: var(--gold);
+  font-size: 1.05rem;
+  font-weight: 650;
+}
+.collaboration-contact strong { color: var(--cream); font-variant-numeric: tabular-nums; }
+.collaboration-contact > p + p { margin-top: .45rem; color: #f5d2bf; font-size: .94rem; }
+.collaboration-note { font-size: .84rem; margin-top: .8rem; }
+.collaboration-poster { width: 100%; max-width: 480px; justify-self: center; }
+.collaboration-poster figcaption { margin-top: .55rem; color: var(--gold); font-size: .85rem; text-align: right; }
+.collaboration-poster figcaption a { text-underline-offset: .18em; }
+@media (max-width: 820px) {
+  .collaboration-layout { grid-template-columns: 1fr; }
+}
