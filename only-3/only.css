@@ -432,9 +432,132 @@ footer { border-top: 1px solid #6b4147; color: #f3d1c3; }
 
 /* Explicit event Coser role list */
 .recruit-copy .official-scope { color: #6e1724; font-weight: 650; font-size: .94rem; }
-.recruit-copy .official-roles { list-style: none; margin: .85rem 0 1.15rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
-.recruit-copy .official-roles li { margin: 0; padding: .55rem .25rem; text-align: center; font-weight: 650; color: #6e1724; border: 1px solid var(--line); background: #f7e8d8; }
-@media (max-width: 560px) { .recruit-copy .official-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Live character availability: the original recruitment poster remains archived. */
+.official-roster {
+  border: 1px solid #cbb09a;
+  background: linear-gradient(150deg, #fff6e7, #f3e3d1);
+  padding: clamp(10px, 2vw, 20px);
+  margin: .95rem 0 1.15rem;
+  box-shadow: inset 0 0 0 3px #f9eddd;
+  min-width: 0;
+}
+.official-roster .roster-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .25rem .8rem;
+  margin-bottom: .9rem;
+  color: #711a27;
+}
+.roster-heading > strong { font: 700 1.2rem/1.4 var(--display); }
+.roster-count { color: #70474a; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.roster-count b { color: #7e1d2c; font-weight: 750; font-size: 1.25rem; }
+.official-roster .official-roles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .55rem;
+}
+.official-roles .role-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 94px;
+  min-width: 0;
+  margin: 0;
+  padding: .75rem .2rem;
+  border: 1px solid #c89c73;
+  box-shadow: inset 0 0 0 3px #ffffff67;
+  text-align: center;
+}
+.role-card.role-open {
+  color: #6d1a27;
+  background: linear-gradient(135deg, #fff7e8 0%, #f9e6c9 100%);
+}
+.role-card .role-name {
+  position: relative;
+  z-index: 1;
+  font: 700 clamp(.94rem, 1.55vw, 1.19rem)/1.35 var(--display);
+  white-space: nowrap;
+}
+.role-card .role-status {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  gap: .35rem;
+  align-items: center;
+  font-size: .72rem;
+  line-height: 1.4;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.role-open .role-status { color: #835620; }
+.role-open .role-status::before {
+  content: "";
+  width: .43rem;
+  height: .43rem;
+  transform: rotate(45deg);
+  background: #a46c2c;
+  box-shadow: 0 0 0 2px #b87b3522;
+}
+.role-card.role-locked {
+  color: #d4c1b8;
+  border-color: #564b48;
+  background: radial-gradient(ellipse at center, #352b2c, #1c171b 83%);
+  box-shadow: inset 0 0 0 3px #8c787322;
+}
+.role-locked::before, .role-locked::after {
+  content: "";
+  position: absolute;
+  left: -25%;
+  width: 150%;
+  height: 14px;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2014%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22m%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23dbccc2%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23716561%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23bbb0a7%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22url(%23m)%22%20stroke-width%3D%222.5%22%3E%3Crect%20x%3D%22-2%22%20y%3D%223%22%20width%3D%2214%22%20height%3D%228%22%20rx%3D%224%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%222%22%20width%3D%2216%22%20height%3D%2210%22%20rx%3D%225%22%2F%3E%3Crect%20x%3D%2232%22%20y%3D%223%22%20width%3D%2214%22%20height%3D%228%22%20rx%3D%224%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23a89d97%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M8%207H17%20M27%207H35%22%2F%3E%3C%2Fg%3E%3Cg%20stroke%3D%22%23e8d9c8%22%20stroke-width%3D%22.8%22%20opacity%3D%22.7%22%3E%3Cpath%20d%3D%22M8%206H17%20M27%206H35%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  background-repeat: repeat-x;
+  background-size: 44px 14px;
+  opacity: .50;
+  pointer-events: none;
+  z-index: 0;
+}
+.role-locked::before { top: 9%; transform: rotate(-13deg); }
+.role-locked::after { bottom: 8%; transform: rotate(13deg); }
+.role-locked .role-name, .role-locked .role-status { text-shadow: 0 1px 4px #141114, 0 0 8px #141114; }
+.role-locked .role-status { color: #d4b9a7; }
+.role-locked .role-status::before {
+  content: "";
+  width: .9rem;
+  height: .9rem;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22%23d4b9a7%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M5%207V5a3%203%200%200%201%206%200v2%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2210%22%20height%3D%227%22%20rx%3D%221.5%22%2F%3E%3Cpath%20d%3D%22M8%2010v1.5%22%2F%3E%3C%2Fsvg%3E") center / contain no-repeat;
+  flex-shrink: 0;
+}
+.official-roster .roster-note {
+  margin: .75rem 0 0;
+  font-size: .82rem;
+  line-height: 1.65;
+  color: #70474a;
+}
+.poster-application .official-roster {
+  margin: 0 0 .65rem;
+  padding: 12px;
+}
+.poster-application .official-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; }
+.poster-application .role-card { min-height: 78px; }
+@media (max-width: 720px) {
+  .official-roster .official-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .official-roles .role-card { min-height: 80px; }
+}
+@media (max-width: 360px) {
+  .role-card .role-name { font-size: .92rem; }
+  .official-roster .roster-note { font-size: .78rem; }
+}
 
 /* Booth application cutoff notice, shared by both reading editions. */
 .booth-cutoff {
