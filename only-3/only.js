@@ -81,3 +81,16 @@ function updateCountdown() {
 const countdownTimer = setInterval(updateCountdown, 1000);
 updateCountdown();
 countdown.hidden = false;
+
+// The host closes the CPP application at midnight China time; mirror that deadline here.
+const boothCutoff = Date.parse('2027-01-02T00:00:00+08:00');
+const boothOpenElements = document.querySelectorAll('[data-booth-open]');
+const boothClosedElements = document.querySelectorAll('[data-booth-closed]');
+function updateBoothCutoff() {
+  const closed = Date.now() >= boothCutoff;
+  boothOpenElements.forEach(el => { el.hidden = closed; });
+  boothClosedElements.forEach(el => { el.hidden = !closed; });
+  if (closed) clearInterval(boothCutoffTimer);
+}
+const boothCutoffTimer = setInterval(updateBoothCutoff, 1000);
+updateBoothCutoff();

@@ -435,3 +435,19 @@ footer { border-top: 1px solid #6b4147; color: #f3d1c3; }
 .recruit-copy .official-roles { list-style: none; margin: .85rem 0 1.15rem; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
 .recruit-copy .official-roles li { margin: 0; padding: .55rem .25rem; text-align: center; font-weight: 650; color: #6e1724; border: 1px solid var(--line); background: #f7e8d8; }
 @media (max-width: 560px) { .recruit-copy .official-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Booth application cutoff notice, shared by both reading editions. */
+.booth-cutoff {
+  background: #6e1724;
+  color: #fff5e7;
+  border: 1px solid #bd8961;
+  border-left: 4px solid #e5b687;
+  padding: clamp(16px, 2.5vw, 26px);
+  margin-bottom: 1.15rem;
+  overflow-wrap: anywhere;
+}
+.booth-cutoff .booth-cutoff-label { color: #ffe6c4; font-size: clamp(1.05rem, 2.1vw, 1.42rem); font-weight: 700; }
+.booth-cutoff .booth-cutoff-date { color: #fff4e2; font: 700 clamp(1.65rem, 3.5vw, 2.55rem)/1.2 var(--display); margin-block: .4rem .75rem; }
+.booth-cutoff p:last-child { font-size: .97rem; line-height: 1.7; margin: 0; }
+.poster-application .booth-cutoff { padding: 14px 16px; margin-bottom: .65rem; }
+.poster-application .booth-cutoff .booth-cutoff-date { font-size: clamp(1.4rem, 2.4vw, 2rem); }

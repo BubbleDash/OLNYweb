@@ -10,8 +10,8 @@
     // Keep the original tea party announcement bookmark routed to its archive.
     if (location.hash === '#partner') location.replace('./past-events/' + location.search);
   </script>
-  <link rel="stylesheet" href="only-3/only.css?v=coser-20261228">
-  <script src="only-3/only.js?v=event-countdown" defer></script>
+  <link rel="stylesheet" href="only-3/only.css?v=booth-cutoff-20270101">
+  <script src="only-3/only.js?v=booth-cutoff-20270101" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">跳到正文</a>
@@ -197,9 +197,13 @@
                 </div>
               </article>
               <article id="booths">
-                <header><h3>同人摊位</h3><p>截止 3 月 3 日 · 招满即提前截止 · 截止前每周一审核</p></header>
+                <aside class="booth-cutoff" aria-label="同人摊位招募提前截止通知">
+                  <p class="booth-cutoff-label">同人摊位招募 · 提前截止</p>
+                  <p class="booth-cutoff-date"><time datetime="2027-01-02T00:00:00+08:00">1 月 1 日 24:00</time></p>
+                  <p>感谢各位老师的热情支持！由于申摊首日的报名热度远超预期，本轮同人摊位招募提前截止，截止后不再开放新增申摊。已提交的申请均予以保留，后续审核及摊位安排请留意群内公告。</p>
+                </aside>
+                <header><h3>同人摊位</h3><p>本轮提前截止至 1 月 1 日 24:00 · 后续审核安排以群内公告为准</p></header>
                 <p>男女不限。年满 18 周岁。计划招募 25–30 摊，视实际情况调整。</p>
-                <p class="note"><strong>重要提示：</strong>如摊位名额提前满额，将提前关闭报名入口、停止接受新增申摊，不再等到 3 月 3 日。请留意最新公告。</p>
                 <p>摊位费 200 元／摊，含摊主证 2 张及物料 2 份。每摊可加 1 张证，加证费 100 元。</p>
                 <h4>申摊须知</h4>
                 <ol>
@@ -216,9 +220,9 @@
                 <p>本次活动不设官方寄售。需要寄售的摊主可自行联系本次展会申摊摊主代为寄售。</p>
                 <p class="note">申摊视为同意上述条例，主办团队拥有活动最终解释权。</p>
                 <div class="apply-block cpp-pending">
-                  <p><strong>CPP 申摊入口</strong><span>活动页待 CPP 审核通过，审核后开放申摊。</span><span>摊主 QQ 群 <b>1046233187</b></span></p>
-                  <!-- 审核通过后启用 https://www.allcpp.cn/allcpp/event/event.do?event=7756 -->
-                  <button class="apply-button" type="button" disabled>待审核 · 暂未开放</button>
+                  <p><strong>CPP 申摊入口</strong><span data-booth-open>1 月 1 日 24:00 前可提交申请。</span><span data-booth-closed hidden>本轮申摊已截止，不再接受新增申请。</span><span>摊主 QQ 群 <b>1046233187</b></span></p>
+                  <a class="apply-button" data-booth-open href="https://www.allcpp.cn/allcpp/event/event.do?event=7756" target="_blank" rel="noopener">前往 CPP 申摊 <span aria-hidden="true">↗</span></a>
+                  <button class="apply-button" data-booth-closed type="button" disabled hidden>本轮申摊已截止</button>
                 </div>
               </article>
               <p class="notice">最终招募安排以主办组后续发布的正式公告为准。</p>
@@ -259,11 +263,19 @@
             </div>
           </div>
           <div class="poster-application">
+            <aside class="booth-cutoff" aria-label="同人摊位招募提前截止通知">
+              <p class="booth-cutoff-label">同人摊位招募 · 提前截止</p>
+              <p class="booth-cutoff-date"><time datetime="2027-01-02T00:00:00+08:00">1 月 1 日 24:00</time></p>
+              <p>感谢各位老师的热情支持！由于申摊首日的报名热度远超预期，本轮同人摊位招募提前截止，截止后不再开放新增申摊。已提交的申请均予以保留，后续审核及摊位安排请留意群内公告。</p>
+            </aside>
             <a href="only-3/media/booths.webp?v=20261231" target="_blank" rel="noopener"><img src="only-3/media/booths.webp?v=20261231" width="1080" height="1440" alt="同人摊位招募，点击打开原图" loading="lazy"></a>
             <div class="poster-apply cpp-pending">
-              <p>CPP 申摊入口 · 审核通过后开放</p>
+              <p>海报原定截止日期已调整，以最新通知为准。</p>
+              <p data-booth-open>CPP 申摊入口 · 1 月 1 日 24:00 前开放</p>
+              <p data-booth-closed hidden>本轮申摊已截止，不再接受新增申请。</p>
               <p>摊主 QQ 群 <b>1046233187</b></p>
-              <button class="apply-button" type="button" disabled>待审核 · 暂未开放</button>
+              <a class="apply-button" data-booth-open href="https://www.allcpp.cn/allcpp/event/event.do?event=7756" target="_blank" rel="noopener">前往 CPP 申摊 <span aria-hidden="true">↗</span></a>
+              <button class="apply-button" data-booth-closed type="button" disabled hidden>本轮申摊已截止</button>
             </div>
           </div>
         </div>
